@@ -186,6 +186,19 @@ def test_gateway_outside_mcprack_gets_no_key(env):
     assert fake.minted == 0 and "providers" not in _config(home)
 
 
+@pytest.mark.parametrize("change", [
+    {"model": "${ANTHROPIC_API_KEY}"},
+    {"models": [{"id": "${ANTHROPIC_API_KEY}"}]},
+    {"base_url": "https://x.example.com/${ANTHROPIC_API_KEY}"},
+])
+def test_llm_with_variable_reference_is_refused(env, change):
+    fake, home = env
+    fake.llm = {**fake.llm, **change}
+    assert tool.main(["sync"]) == 1
+    assert "ANTHROPIC" not in (home / "config.yaml").read_text()
+    assert fake.minted == 0
+
+
 def test_revoked_key_is_replaced(env):
     fake, home = env
     tool.main(["sync"])
