@@ -1,3 +1,10 @@
+mcprack-sync-hermes (1.0.1-1) UNRELEASED; urgency=medium
+
+  * On a mcprack with OAuth, keep the Authorization header: without it a sync
+    stripped the credentials from the servers (vitex#360).
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Mon, 21 Dec 2026 13:00:00 +0100
+
 mcprack-sync-hermes (1.0.0-1) UNRELEASED; urgency=medium
 
   * Initial release - sync MCP servers and the LLM provider from mcprack

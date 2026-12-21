@@ -199,6 +199,9 @@ def main(argv: list[str] | None = None) -> int:
         ),
         tool="hermes",
         api_client="hermes",
+        # The sync has a token: ask for the header on OAuth instances too,
+        # or the entries arrive without credentials.
+        auth="token",
         servers_key="mcp_servers",
         resolve_config_path=config_path,
         argv=sys.argv[1:] if argv is None else argv,

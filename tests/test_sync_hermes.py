@@ -18,6 +18,7 @@ class FakeMcprack:
     def __init__(self):
         self.valid_keys = set()
         self.minted = 0
+        self.oauth = False
         self.config = {}
         self.llm = None
         outer = self
@@ -48,7 +49,10 @@ class FakeMcprack:
                 elif self.path == "/api/v1/me/agent":
                     self._send({"ok": True, "data": {"recommended_client": "cline", "llm": outer.llm}})
                 else:
-                    self._send({"ok": True, "data": {"filename": "x.json", "config": outer.config}})
+                    config = outer.config
+                    if outer.oauth and "auth=token" not in self.path:
+                        config = {"mcp_servers": {n: {"url": e["url"]} for n, e in config["mcp_servers"].items()}}
+                    self._send({"ok": True, "data": {"filename": "x.json", "config": config}})
 
         self.server = HTTPServer(("127.0.0.1", 0), Handler)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
@@ -220,3 +224,11 @@ def test_invalid_yaml_is_left_alone(env, capsys):
     assert tool.main(["sync"]) == 1
     assert (home / "config.yaml").read_text() == "model: [secretvalue\n"
     assert "secretvalue" not in capsys.readouterr().err
+
+
+def test_oauth_instance_keeps_token_header(env):
+    fake, home = env
+    fake.oauth = True
+    assert tool.main(["sync", "--no-llm"]) == 0
+    assert "Bearer ${MCPRACK_TOKEN}" in (home / "config.yaml").read_text()
+    assert "MCPRACK_TOKEN=mcr_tok" in (home / ".env").read_text()
