@@ -14,7 +14,7 @@ from mcprack_client.write import ConcurrentModification, file_signature
 
 from . import yamlio
 from .envfile import read_env, set_env
-from .paths import config_path, env_path
+from .paths import config_path, env_path, skills_dir
 from .provider import KEY_VARIABLE, EndpointChange, current_address, merge_llm, needs_key
 
 TOKEN_VARIABLE = "MCPRACK_TOKEN"
@@ -213,6 +213,7 @@ def main(argv: list[str] | None = None) -> int:
         prepare_remote=sync.prepare,
         transform_remote=sync.transform,
         after_sync=sync.after,
+        resolve_skills_dir=skills_dir,
     )
 
 

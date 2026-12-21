@@ -19,3 +19,7 @@ def config_path() -> Path:
 
 def env_path() -> Path:
     return hermes_home() / ".env"
+
+
+def skills_dir() -> Path:
+    return hermes_home() / "skills"

@@ -76,6 +76,15 @@ In a running Hermes session use `/reload mcp` after a sync.
   `command`/`args`/`env`, same origin as `MCPRACK_URL`, no other `${…}`
   references; otherwise nothing is written.
 
+## Agent Skills
+
+`sync` also writes the skills you selected in mcprack into `$HERMES_HOME/skills` (`~/.hermes/skills`).
+A skill directory you made yourself is never overwritten or removed; only the
+skills mcprack put there are. Skip skills with `sync --no-skills`.
+
+Scripts inside skills are programs your agent may run, so they are synced only
+after `mcprack-sync-hermes configure --allow-skill-scripts` on that machine.
+
 ## Automatic updates
 
 ```bash

@@ -1,5 +1,7 @@
 mcprack-sync-hermes (1.0.1-1) UNRELEASED; urgency=medium
 
+  * Sync the Agent Skills selected in mcprack into ~/.hermes/skills;
+    scripts only after "configure --allow-skill-scripts" (vitex#348).
   * On a mcprack with OAuth, keep the Authorization header: without it a sync
     stripped the credentials from the servers (vitex#360).
 

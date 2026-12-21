@@ -66,6 +66,12 @@ class FakeMcprack:
         self.config = {"mcp_servers": {n: {"url": f"{self.url}/proxy/mcp/{n}", "headers": HEADERS} for n in names}}
 
 
+@pytest.fixture(autouse=True)
+def no_skills(monkeypatch):
+    """No skills selected; the real request would go out to the network."""
+    monkeypatch.setattr("mcprack_client.cli.fetch_skills", lambda *a, **k: [])
+
+
 @pytest.fixture
 def env(tmp_path, monkeypatch):
     fake = FakeMcprack()
