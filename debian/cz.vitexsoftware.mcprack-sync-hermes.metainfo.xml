@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="console-application">
+  <id>cz.vitexsoftware.mcprack-sync-hermes</id>
+  <name>mcprack-sync-hermes</name>
+  <summary>Set up Hermes Agent from mcprack: MCP servers and the LLM</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="cz.vitexsoftware">
+    <name>VitexSoftware</name>
+  </developer>
+  <releases>
+    <release version="1.0.0" date="2026-12-21"/>
+  </releases>
+  <description>
+    <p>
+      Fetches the user's MCP server selection from a mcprack catalog and merges
+      it into the Hermes Agent configuration, and adds the LLM the mcprack
+      instance recommends as a Hermes model provider. An optional systemd user
+      timer keeps the configuration up to date hourly.
+    </p>
+  </description>
+  <url type="homepage">https://github.com/VitexSoftware/mcprack-sync-hermes</url>
+  <provides>
+    <binary>mcprack-sync-hermes</binary>
+  </provides>
+  <categories>
+    <category>Utility</category>
+    <category>Development</category>
+  </categories>
+</component>

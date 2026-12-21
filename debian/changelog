@@ -1,0 +1,6 @@
+mcprack-sync-hermes (1.0.0-1) UNRELEASED; urgency=medium
+
+  * Initial release - sync MCP servers and the LLM provider from mcprack
+    into Hermes Agent (vitex#360).
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Mon, 21 Dec 2026 03:30:00 +0100
