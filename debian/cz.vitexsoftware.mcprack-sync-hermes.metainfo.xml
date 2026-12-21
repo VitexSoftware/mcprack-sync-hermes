@@ -20,6 +20,20 @@
     </p>
   </description>
   <url type="homepage">https://github.com/VitexSoftware/mcprack-sync-hermes</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Synchronizing servers and the LLM into Hermes Agent</caption>
+      <image>https://raw.githubusercontent.com/VitexSoftware/mcprack-sync-hermes/main/screenshots/sync.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Dry run showing what would change</caption>
+      <image>https://raw.githubusercontent.com/VitexSoftware/mcprack-sync-hermes/main/screenshots/dry-run.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The resulting Hermes configuration</caption>
+      <image>https://raw.githubusercontent.com/VitexSoftware/mcprack-sync-hermes/main/screenshots/config.png</image>
+    </screenshot>
+  </screenshots>
   <provides>
     <binary>mcprack-sync-hermes</binary>
   </provides>

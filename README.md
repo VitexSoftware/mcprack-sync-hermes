@@ -11,6 +11,16 @@ one step:
 
 `$HERMES_HOME` is honoured, as Hermes does (profiles, containers).
 
+## Screenshots
+
+Taken against a local demo server.
+
+![Synchronizing servers and the LLM into Hermes Agent](screenshots/sync.png)
+
+![Dry run showing what would change](screenshots/dry-run.png)
+
+![The resulting Hermes configuration](screenshots/config.png)
+
 ## Install and set up
 
 Hermes Agent itself is installed separately, see its documentation.
