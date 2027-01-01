@@ -19,7 +19,7 @@ Architecture: all
 Depends:
  ${misc:Depends},
  ${python3:Depends},
- python3-mcprack-client (>= 1.8.0),
+ python3-mcprack-client (>= 1.9.0),
  python3-ruamel.yaml,
 Description: set up Hermes Agent from mcprack: MCP servers and the LLM
  Fetches the server groups the user chose from a mcprack instance and merges

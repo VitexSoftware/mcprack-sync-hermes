@@ -34,7 +34,7 @@ def _document(path: Path) -> Any:
     if not path.is_file():
         return None
     try:
-        document = _yaml().load(path.read_text(encoding="utf-8"))
+        document = _yaml().load(path.read_text(encoding="utf-8-sig"))
     except YAMLError as exc:
         # The parser's message quotes the offending line, which may hold a key.
         mark = getattr(exc, "problem_mark", None)

@@ -1,5 +1,6 @@
 """mcprack-sync-hermes end to end against a fake mcprack on loopback."""
 
+import os
 import json
 import stat
 import threading
@@ -106,7 +107,7 @@ def test_fresh_install(env):
     env_file = (home / ".env").read_text()
     assert "MCPRACK_TOKEN=mcr_tok\n" in env_file and "MCPRACK_LLM_KEY=mcpk_" in env_file
     assert "mcr_tok" not in (home / "config.yaml").read_text()
-    assert _mode(home / ".env") == 0o600 and _mode(home / "config.yaml") == 0o600
+    assert os.name == "nt" or _mode(home / ".env") == 0o600 and _mode(home / "config.yaml") == 0o600
 
 
 def test_second_sync_changes_nothing(env):
